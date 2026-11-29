@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "lib/Model.js" as Model
 import "lib/Profiles.js" as Profiles
 import "lib/Cast.js" as Cast
@@ -44,7 +45,7 @@ Panel {
   }
 
   readonly property bool ready: !!service
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color dim: Qt.darker(foreground, 1.4)
 
@@ -286,7 +287,7 @@ Panel {
                   textFormat: Text.PlainText
                   wrapMode: Text.WordWrap
                   text: modelData.text
-                  color: modelData.level === "error" ? Color.urgent : root.dim
+                  color: modelData.level === "error" ? Commons.Color.urgent : root.dim
                   font.family: root.fontFamily
                   font.pixelSize: Style.font.caption
                 }
@@ -307,8 +308,8 @@ Panel {
             visible: root.ready && root.service.profileDrift.length > 0 && !root.service.driftDismissed
             width: parent.width
             height: driftCol.implicitHeight + Style.space(16)
-            color: Util.alpha(Color.accent, 0.08)
-            borderSpec: Border.flat(Util.alpha(Color.accent, 0.6), 1)
+            color: Util.alpha(Commons.Color.accent, 0.08)
+            borderSpec: Border.flat(Util.alpha(Commons.Color.accent, 0.6), 1)
             radius: Style.cornerRadius
 
             Column {
@@ -367,8 +368,8 @@ Panel {
             visible: root.ready && root.service.blockMissing
             width: parent.width
             height: blockCol.implicitHeight + Style.space(16)
-            color: Util.alpha(Color.urgent, 0.10)
-            borderSpec: Border.flat(Color.urgent, 1)
+            color: Util.alpha(Commons.Color.urgent, 0.10)
+            borderSpec: Border.flat(Commons.Color.urgent, 1)
             radius: Style.cornerRadius
 
             Column {
@@ -416,8 +417,8 @@ Panel {
             visible: root.ready && (root.service.phase === "confirm" || root.service.phase === "keeping")
             width: parent.width
             height: pendingRow.implicitHeight + Style.space(16)
-            color: Util.alpha(Color.accent, 0.12)
-            borderSpec: Border.flat(Color.accent, 1)
+            color: Util.alpha(Commons.Color.accent, 0.12)
+            borderSpec: Border.flat(Commons.Color.accent, 1)
             radius: Style.cornerRadius
 
             Row {

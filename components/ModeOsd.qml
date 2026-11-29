@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // The laptop-mode switcher's on-screen display, like Windows' Win+P: the
 // four modes in a row with the chosen one lit, on the focused screen, for
@@ -61,8 +62,8 @@ Scope {
           id: card
           width: row.implicitWidth + card.contentLeftInset + card.contentRightInset
           height: row.implicitHeight + card.contentTopInset + card.contentBottomInset
-          color: Color.popups.background
-          borderSpec: Border.flat(Color.popups.border, Math.max(1, Style.space(2)))
+          color: Commons.Color.popups.background
+          borderSpec: Border.flat(Commons.Color.popups.border, Math.max(1, Style.space(2)))
           padding: Style.space(16)
           radius: Style.cornerRadius
 
@@ -82,9 +83,9 @@ Scope {
                 width: Style.space(120)
                 height: Style.space(84)
                 radius: Style.cornerRadius
-                color: lit ? Util.alpha(Color.accent, 0.22) : Util.alpha(Color.foreground, 0.05)
+                color: lit ? Util.alpha(Commons.Color.accent, 0.22) : Util.alpha(Commons.Color.foreground, 0.05)
                 border.width: lit ? Math.max(1, Style.space(2)) : 1
-                border.color: lit ? Color.accent : Util.alpha(Color.foreground, 0.2)
+                border.color: lit ? Commons.Color.accent : Util.alpha(Commons.Color.foreground, 0.2)
 
                 Column {
                   anchors.centerIn: parent
@@ -94,7 +95,7 @@ Scope {
                     text: tile.modelData.value === "extend" ? "󰍺"
                         : tile.modelData.value === "mirror" ? "󰹑"
                         : tile.modelData.value === "external-only" ? "󰍹" : "󰌢"
-                    color: tile.lit ? Color.accent : Color.foreground
+                    color: tile.lit ? Commons.Color.accent : Commons.Color.foreground
                     font.family: Style.font.family
                     font.pixelSize: Style.font.display
                   }
@@ -102,7 +103,7 @@ Scope {
                     anchors.horizontalCenter: parent.horizontalCenter
                     textFormat: Text.PlainText
                     text: tile.modelData.label
-                    color: Color.foreground
+                    color: Commons.Color.foreground
                     font.family: Style.font.family
                     font.pixelSize: Style.font.caption
                     font.bold: tile.lit

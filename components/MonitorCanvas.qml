@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 import "../lib/Layout.js" as Layout
 import "../lib/Profiles.js" as Profiles
@@ -22,7 +23,7 @@ Item {
   id: canvas
 
   property var service: null
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   property bool grabbed: false
   property bool interactive: true
@@ -158,7 +159,7 @@ Item {
                                                  || !Model.sameScale(live.scale, modelData.scale)
                                                  || live.width !== modelData.width || live.transform !== modelData.transform)
       readonly property var ws: canvas.workspacesOn(modelData.name)
-      readonly property color lit: isSelected ? Color.accent : canvas.foreground
+      readonly property color lit: isSelected ? Commons.Color.accent : canvas.foreground
       readonly property bool roomy: height > Style.space(70) && width > Style.space(110)
       readonly property string note: canvas.notes[modelData.name] || ""
       // Too short for name, model, chips and the mode lines: drop the model.
@@ -191,9 +192,9 @@ Item {
         id: bezel
         anchors.fill: parent
         radius: Math.max(3, Style.cornerRadius + Style.space(2))
-        color: Qt.tint(Color.background, Util.alpha(canvas.foreground, 0.10))
+        color: Qt.tint(Commons.Color.background, Util.alpha(canvas.foreground, 0.10))
         border.width: card.isSelected ? Math.max(2, Style.space(2)) : 1
-        border.color: card.isSelected ? Color.accent : Util.alpha(canvas.foreground, card.changed ? 0.6 : 0.28)
+        border.color: card.isSelected ? Commons.Color.accent : Util.alpha(canvas.foreground, card.changed ? 0.6 : 0.28)
         opacity: dragArea.drag.active ? 0.88 : 1
 
         Rectangle {
@@ -214,7 +215,7 @@ Item {
         radius: bezel.radius + Style.space(4)
         color: "transparent"
         border.width: 1
-        border.color: Color.accent
+        border.color: Commons.Color.accent
       }
 
       // Connector, model and size.
@@ -232,7 +233,7 @@ Item {
           textFormat: Text.PlainText
           text: (canvas.service && canvas.service.displayNumber(card.modelData.name) ? canvas.service.displayNumber(card.modelData.name) + " · " : "")
                 + card.modelData.name
-          color: card.isSelected ? Color.accent : canvas.foreground
+          color: card.isSelected ? Commons.Color.accent : canvas.foreground
           font.family: canvas.fontFamily
           font.pixelSize: canvas.compact ? Style.font.caption : Style.font.body
           font.bold: true
@@ -266,7 +267,7 @@ Item {
           width: parent.width
           textFormat: Text.PlainText
           text: card.note
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.family: canvas.fontFamily
           font.pixelSize: Style.font.caption
           font.italic: true
@@ -313,15 +314,15 @@ Item {
             width: more ? Math.max(canvas.chipSize, moreText.implicitWidth + Style.space(6)) : canvas.chipSize
             height: canvas.chipSize
             radius: Math.max(2, Style.cornerRadius)
-            color: more ? "transparent" : Util.alpha(Color.accent, card.isSelected ? 0.85 : 0.55)
+            color: more ? "transparent" : Util.alpha(Commons.Color.accent, card.isSelected ? 0.85 : 0.55)
             border.width: more ? 1 : 0
-            border.color: Util.alpha(Color.accent, 0.6)
+            border.color: Util.alpha(Commons.Color.accent, 0.6)
             opacity: canvas.travellingIds[String(modelData)] === true ? 0 : 1
             Text {
               id: moreText
               anchors.centerIn: parent
               text: String(parent.modelData)
-              color: parent.more ? Color.accent : Color.background
+              color: parent.more ? Commons.Color.accent : Commons.Color.background
               font.family: canvas.fontFamily
               font.pixelSize: Math.max(8, Style.font.caption * 0.85)
               font.bold: true
@@ -367,13 +368,13 @@ Item {
       width: canvas.chipSize
       height: canvas.chipSize
       radius: Math.max(2, Style.cornerRadius)
-      color: Util.alpha(Color.accent, 0.9)
+      color: Util.alpha(Commons.Color.accent, 0.9)
       x: modelData.fromX
       y: modelData.fromY
       Text {
         anchors.centerIn: parent
         text: String(ghost.modelData.workspace)
-        color: Color.background
+        color: Commons.Color.background
         font.family: canvas.fontFamily
         font.pixelSize: Math.max(8, Style.font.caption * 0.85)
         font.bold: true

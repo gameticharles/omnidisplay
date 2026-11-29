@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // "Keep these display settings?" on every screen while a change waits, so
 // it is seen whichever display survived the change. The focused screen's
@@ -81,8 +82,8 @@ Scope {
           id: card
           width: Style.space(420)
           height: content.implicitHeight + card.contentTopInset + card.contentBottomInset
-          color: Color.popups.background
-          borderSpec: Border.flat(Color.accent, Math.max(1, Style.space(2)))
+          color: Commons.Color.popups.background
+          borderSpec: Border.flat(Commons.Color.accent, Math.max(1, Style.space(2)))
           padding: Style.space(20)
           radius: Style.cornerRadius
 
@@ -97,7 +98,7 @@ Scope {
               width: parent.width
               textFormat: Text.PlainText
               text: root.service.keepFailed ? "Saving failed" : "Keep these display settings?"
-              color: Color.foreground
+              color: Commons.Color.foreground
               font.family: Style.font.family
               font.pixelSize: Style.font.title
               font.bold: true
@@ -112,7 +113,7 @@ Scope {
                 : (root.service.keepFailed
                    ? "Keep it live without saving, or revert. Reverting in " + root.service.remaining + " s."
                    : "Reverting to the previous settings in " + root.service.remaining + " s.")
-              color: Qt.darker(Color.foreground, 1.3)
+              color: Qt.darker(Commons.Color.foreground, 1.3)
               font.family: Style.font.family
               font.pixelSize: Style.font.body
               wrapMode: Text.WordWrap
@@ -125,7 +126,7 @@ Scope {
                 width: content.width
                 textFormat: Text.PlainText
                 text: "⚠ " + modelData
-                color: Color.urgent
+                color: Commons.Color.urgent
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
                 wrapMode: Text.WordWrap
@@ -145,11 +146,11 @@ Scope {
             Rectangle {
               width: parent.width
               height: Math.max(3, Style.space(3))
-              color: Util.alpha(Color.foreground, 0.12)
+              color: Util.alpha(Commons.Color.foreground, 0.12)
               Rectangle {
                 width: parent.width * (1 - root.service.progress)
                 height: parent.height
-                color: Color.accent
+                color: Commons.Color.accent
               }
             }
 

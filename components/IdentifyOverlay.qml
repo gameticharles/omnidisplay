@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Identify: a large number and name in the corner of every screen, matching
 // the numbers on the arrangement tiles. Click-through, never takes the
@@ -65,8 +66,8 @@ Scope {
           id: card
           width: row.implicitWidth + card.contentLeftInset + card.contentRightInset
           height: row.implicitHeight + card.contentTopInset + card.contentBottomInset
-          color: Color.popups.background
-          borderSpec: Border.flat(Color.accent, Math.max(1, Style.space(2)))
+          color: Commons.Color.popups.background
+          borderSpec: Border.flat(Commons.Color.accent, Math.max(1, Style.space(2)))
           padding: Style.space(24)
           radius: Style.cornerRadius
 
@@ -79,7 +80,7 @@ Scope {
             Text {
               textFormat: Text.PlainText
               text: badge.entry ? String(badge.entry.number) : ""
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: Style.font.family
               font.pixelSize: Style.font.display * 4
               font.bold: true
@@ -93,7 +94,7 @@ Scope {
               Text {
                 textFormat: Text.PlainText
                 text: badge.entry ? badge.entry.label : ""
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.family: Style.font.family
                 font.pixelSize: Style.font.display
                 font.bold: true
@@ -102,7 +103,7 @@ Scope {
               Text {
                 textFormat: Text.PlainText
                 text: badge.modelData.name.toUpperCase()
-                color: Qt.darker(Color.foreground, 1.4)
+                color: Qt.darker(Commons.Color.foreground, 1.4)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
                 font.bold: true
