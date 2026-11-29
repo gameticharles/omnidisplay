@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Label on the left, control on the right. The control is this item's
 // child and should take `width: parent.width`.
@@ -9,7 +10,7 @@ Item {
   property string label: ""
   property string hint: ""
   property real labelRatio: 0.34
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
   default property alias content: slot.data
 

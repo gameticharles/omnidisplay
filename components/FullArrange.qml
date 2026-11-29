@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // The arrangement on a whole screen, for desks with many or very different
 // displays where the panel's canvas is small. Same draft, same Apply and
@@ -37,7 +38,7 @@ Scope {
 
         Rectangle {
           anchors.fill: parent
-          color: Util.alpha(Color.background, 0.98)
+          color: Util.alpha(Commons.Color.background, 0.98)
         }
 
         Item {
@@ -70,7 +71,7 @@ Scope {
               Text {
                 textFormat: Text.PlainText
                 text: "Arrange displays"
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.family: Style.font.family
                 font.pixelSize: Style.font.display
                 font.bold: true
@@ -78,7 +79,7 @@ Scope {
               Text {
                 textFormat: Text.PlainText
                 text: "Drag displays where they stand on your desk. i identify · a apply · r reset · Esc close"
-                color: Qt.darker(Color.foreground, 1.4)
+                color: Qt.darker(Commons.Color.foreground, 1.4)
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
               }
@@ -102,7 +103,7 @@ Scope {
               required property var modelData
               textFormat: Text.PlainText
               text: modelData.text
-              color: modelData.level === "error" ? Color.urgent : Qt.darker(Color.foreground, 1.4)
+              color: modelData.level === "error" ? Commons.Color.urgent : Qt.darker(Commons.Color.foreground, 1.4)
               font.family: Style.font.family
               font.pixelSize: Style.font.body
             }
@@ -112,7 +113,7 @@ Scope {
             width: parent.width
             height: parent.height - title.implicitHeight - Style.space(80)
             service: root.service
-            foreground: Color.foreground
+            foreground: Commons.Color.foreground
             fontFamily: Style.font.family
           }
         }

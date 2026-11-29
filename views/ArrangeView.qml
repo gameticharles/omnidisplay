@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 import "../lib/Layout.js" as Layout
 import "../components"
@@ -106,7 +107,7 @@ Column {
       wrapMode: Text.WordWrap
       textFormat: Text.PlainText
       text: "⚠ " + modelData + " · No usable signal: plugged in, but nothing is shown on it. Try another cable or port, or Rescan."
-      color: Color.urgent
+      color: Commons.Color.urgent
       font.family: view.ff
       font.pixelSize: Style.font.caption
     }
@@ -536,7 +537,7 @@ Column {
         wrapMode: Text.WordWrap
         textFormat: Text.PlainText
         text: "⚠ " + modelData.message
-        color: Color.urgent
+        color: Commons.Color.urgent
         font.family: view.ff
         font.pixelSize: Style.font.caption
       }
@@ -569,7 +570,7 @@ Column {
         required property var modelData
         label: modelData.message
         labelRatio: 0.66
-        foreground: modelData.level === "warning" ? Color.urgent : view.fg
+        foreground: modelData.level === "warning" ? Commons.Color.urgent : view.fg
         fontFamily: view.ff
         Button {
           visible: !!modelData.fix
@@ -724,7 +725,7 @@ Column {
     wrapMode: Text.WordWrap
     textFormat: Text.PlainText
     text: view.service.draftPlan ? view.service.draftPlan.warnings.map(function(w) { return "⚠ " + w.message }).join("\n") : ""
-    color: Color.urgent
+    color: Commons.Color.urgent
     font.family: view.ff
     font.pixelSize: Style.font.caption
   }
