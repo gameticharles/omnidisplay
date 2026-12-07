@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Cast.js" as Cast
 import "../components"
 
@@ -80,7 +81,7 @@ Column {
           wrapMode: Text.WordWrap
           textFormat: Text.PlainText
           text: modelData
-          color: Color.urgent
+          color: Commons.Color.urgent
           font.family: view.ff
           font.pixelSize: Style.font.caption
         }
@@ -285,7 +286,7 @@ Column {
         anchors.verticalCenter: parent.verticalCenter
         textFormat: Text.PlainText
         text: "Searching ends the session."
-        color: Color.urgent
+        color: Commons.Color.urgent
         font.family: view.ff
         font.pixelSize: Style.font.caption
       }
@@ -640,7 +641,7 @@ Column {
         width: parent.width
         textFormat: Text.PlainText
         text: view.vnc.listening ? "● Listening" : "○ Not listening yet: wayvnc may have failed to bind the port"
-        color: view.vnc.listening ? view.fg : Color.urgent
+        color: view.vnc.listening ? view.fg : Commons.Color.urgent
         font.family: view.ff
         font.pixelSize: Style.font.caption
       }

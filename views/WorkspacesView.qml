@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 import "../lib/Profiles.js" as Profiles
 import "../components"
@@ -253,7 +254,7 @@ Column {
           horizontalAlignment: Text.AlignRight
           textFormat: Text.PlainText
           text: view.rules.filter(function(r) { return r.name === modelData.name }).map(function(r) { return r.workspace + (r.persistent ? "•" : "") }).join(", ")
-          color: Color.accent
+          color: Commons.Color.accent
           font.family: view.ff
           font.pixelSize: Style.font.body
           font.bold: true
@@ -279,11 +280,11 @@ Column {
           width: Style.space(26)
           height: Style.space(22)
           radius: Style.cornerRadius
-          color: Util.alpha(Color.accent, 0.8)
+          color: Util.alpha(Commons.Color.accent, 0.8)
           Text {
             anchors.centerIn: parent
             text: String(wsRow.modelData.workspace)
-            color: Color.background
+            color: Commons.Color.background
             font.family: view.ff
             font.pixelSize: Style.font.caption
             font.bold: true

@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "../lib/Model.js" as Model
 import "../lib/Profiles.js" as Profiles
 import "../components"
@@ -148,8 +149,8 @@ Column {
         implicitHeight: Math.max(cardCol.implicitHeight, Style.space(46)) + Style.space(16)
         current: here
         foreground: view.fg
-        fill: Style.hoverFillFor(view.fg, Color.accent)
-        currentFill: Style.selectedFillFor(view.fg, Color.accent)
+        fill: Style.hoverFillFor(view.fg, Commons.Color.accent)
+        currentFill: Style.selectedFillFor(view.fg, Commons.Color.accent)
 
         readonly property var match: Profiles.matchInfo(modelData, view.service.monitors)
         readonly property bool open: view.expanded === modelData.id
@@ -246,7 +247,7 @@ Column {
               PanelActionButton {
                 iconText: view.confirmDelete === card.modelData.id ? "󰄬" : "󰆴"
                 tooltipText: view.confirmDelete === card.modelData.id ? "Click again to delete" : "Delete"
-                foreground: view.confirmDelete === card.modelData.id ? Color.urgent : view.fg
+                foreground: view.confirmDelete === card.modelData.id ? Commons.Color.urgent : view.fg
                 onClicked: {
                   if (view.confirmDelete === card.modelData.id) { view.service.deleteProfile(card.modelData.id); view.confirmDelete = "" }
                   else view.confirmDelete = card.modelData.id
@@ -332,7 +333,7 @@ Column {
           Text {
             textFormat: Text.PlainText
             text: card.open ? "Hide details" : "Details"
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: view.ff
             font.pixelSize: Style.font.caption
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: view.expanded = card.open ? "" : card.modelData.id }
